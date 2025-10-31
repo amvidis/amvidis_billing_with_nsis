@@ -1,0 +1,1 @@
+Replace logo.ico and logo.bmp with your real application icons (256x256 .ico and header .bmp) before building.

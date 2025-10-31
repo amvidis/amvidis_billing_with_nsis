@@ -1,0 +1,56 @@
+{
+  "name": "amvidis-billing",
+  "version": "1.0.0",
+  "description": "Offline Billing Software by Amvidis.in",
+  "main": "main.js",
+  "author": "Amvidis Technologies Pvt. Ltd.",
+  "license": "Proprietary",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "in.amvidis.billing",
+    "productName": "Amvidis Billing",
+    "copyright": "© 2025 Amvidis Technologies Pvt. Ltd.",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "schema.sql",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/",
+        "to": "assets"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/logo.ico",
+      "artifactName": "Amvidis_Billing_Setup_${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Amvidis Billing",
+      "include": "installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0"
+  }
+}
